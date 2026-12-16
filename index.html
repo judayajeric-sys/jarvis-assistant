@@ -3,884 +3,460 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030a12">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020914">
 <title>J.A.R.V.I.S.</title>
-
 <style>
-:root {
-  --blue:#00aaff;
-  --cyan:#9beaff;
-  --dark:#030a12;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(ellipse at center,#10283a 0%,#07121e 42%,#02060b 100%);
-  color:#d9f6ff;
-  font-family:"Segoe UI",Arial,sans-serif;
-  overflow-x:hidden;
-}
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.13;
-  background-image:
-    linear-gradient(rgba(0,170,255,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,170,255,.12) 1px,transparent 1px);
-  background-size:45px 45px;
-  mask-image:radial-gradient(ellipse,black,transparent 78%);
-}
-header {
-  position:relative;
-  z-index:2;
-  padding:22px 20px 5px;
-  text-align:center;
-  letter-spacing:5px;
-  font-size:13px;
-  color:#8edfff;
-  text-shadow:0 0 12px #00aaff;
-}
-header small {
-  display:block;
-  margin-top:8px;
-  font-size:9px;
-  letter-spacing:3px;
-  color:#527d91;
-}
-main {
-  width:min(100%,850px);
-  margin:auto;
-  padding:15px 18px 35px;
-  position:relative;
-  z-index:1;
-}
-.reactor-area {
-  width:min(88vw,410px);
-  aspect-ratio:1;
-  margin:12px auto 22px;
-  position:relative;
-  perspective:1000px;
-  filter:drop-shadow(0 25px 30px #000);
-}
-.reactor {
-  position:absolute;
-  inset:2%;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#718b9b 0%,#283b49 13%,#101d28 35%,#050c13 67%,#263d4d 83%,#07111a 100%);
-  border:8px solid #263e4d;
-  box-shadow:inset 0 0 0 3px #7893a3,inset 0 0 0 10px #101d28,inset 0 0 30px #000,0 0 0 3px #050b10,0 0 22px #00aaff55;
-  transform:rotateX(7deg);
-}
-.reactor::before {
-  content:"";
-  position:absolute;
-  inset:5%;
-  border-radius:50%;
-  border:3px solid #617d8e;
-  box-shadow:inset 0 0 0 5px #0b1721,inset 0 0 0 7px #355265,0 0 10px #000;
-}
-.reactor::after {
-  content:"";
-  position:absolute;
-  inset:12%;
-  border-radius:50%;
-  border:2px solid #182f40;
-  box-shadow:inset 0 0 0 5px #080f17,inset 0 0 0 7px #41647a,inset 0 0 25px #000;
-}
-.outer-markings {
-  position:absolute;
-  inset:3%;
-  border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,transparent 0deg 4deg,#8ab6c8 4.2deg 4.6deg,transparent 4.8deg 7deg);
-  mask:radial-gradient(circle,transparent 72%,black 73% 76%,transparent 77%);
-  opacity:.7;
-}
-.armor-ring {
-  position:absolute;
-  inset:17%;
-  border-radius:50%;
-  background:conic-gradient(from 15deg,#102332,#6f8b9a,#172c3b,#a4c3d1,#1a3547,#607e8d,#102332);
-  border:5px solid #172a38;
-  box-shadow:inset 0 0 0 4px #0b141e,inset 0 0 0 8px #7896a5,0 0 15px #000;
-}
-.inner-ring {
-  position:absolute;
-  inset:25%;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#1b3a4e,#071522 65%,#02070c);
-  border:5px solid #416176;
-  box-shadow:inset 0 0 0 4px #07101a,inset 0 0 20px #000,0 0 15px #00aaff33;
-}
-.core {
-  position:absolute;
-  inset:29%;
-  z-index:3;
-  display:grid;
-  place-items:center;
-  transform:translateZ(38px);
-}
-.wordmark-core {
-  inset:27%;
-  filter:drop-shadow(0 12px 10px #000) drop-shadow(0 0 18px #00aaff66);
-}
-.wordmark-core svg {width:100%;height:100%;overflow:visible}
-.jarvis-wordmark {animation:jarvisGlow 3s ease-in-out infinite}
-@keyframes jarvisGlow {
-  0%,100% {opacity:.85;filter:drop-shadow(0 0 5px #00aaff)}
-  50% {opacity:1;filter:drop-shadow(0 0 12px #baf8ff) drop-shadow(0 0 22px #008cff)}
-}
-.bolt {
-  position:absolute;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#d9f5ff,#526e7d 45%,#101a22 75%);
-  border:1px solid #a3c5d5;
-  box-shadow:0 0 5px #000;
-  z-index:4;
-}
-.b1 {top:8%;left:49%}
-.b2 {top:49%;right:8%}
-.b3 {bottom:8%;left:49%}
-.b4 {top:49%;left:8%}
-.b5 {top:20%;right:20%}
-.b6 {bottom:20%;left:20%}
-.b7 {top:20%;left:20%}
-.b8 {bottom:20%;right:20%}
-.reactor-light {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  border:1px solid #00aaff55;
-  box-shadow:0 0 25px #00aaff22;
-  animation:reactorPulse 4s ease-in-out infinite;
-}
-@keyframes reactorPulse {
-  0%,100% {opacity:.35}
-  50% {opacity:.9}
-}
-.status {
-  text-align:center;
-  color:#6abbd7;
-  font-size:10px;
-  letter-spacing:3px;
-  margin:12px 0;
-}
-.status span {color:#54e7ff;text-shadow:0 0 8px #00cfff}
-.projection {
-  display:none;
-  width:min(100%,520px);
-  margin:22px auto;
-  padding:12px;
-  border:1px solid #168fc2;
-  background:linear-gradient(145deg,#061a2a,#020a12);
-  box-shadow:0 0 25px #008cff33,inset 0 0 20px #008cff12;
-}
-.projection.show {display:block;animation:appear .5s ease}
-.projection::before {
-  content:"HOLOGRAPHIC VISUAL DATA";
-  display:block;
-  text-align:center;
-  font-size:9px;
-  letter-spacing:3px;
-  color:#66dfff;
-  padding-bottom:10px;
-}
-.projection img {
-  display:block;
-  width:100%;
-  max-height:350px;
-  object-fit:contain;
-  filter:grayscale(1) sepia(1) hue-rotate(155deg) saturate(3) contrast(1.15) brightness(1.1);
-  mix-blend-mode:screen;
-  background:#03101b;
-}
-.projection p {
-  text-align:center;
-  font-size:10px;
-  color:#77cde9;
-  letter-spacing:1px;
-}
-@keyframes appear {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
-}
-.chat-box {
-  width:100%;
-  max-width:650px;
-  margin:25px auto 0;
-  border:1px solid #174b67;
-  background:rgba(2,12,21,.82);
-  box-shadow:0 0 25px #0077aa18,inset 0 0 20px #00101a;
-}
-.chat-heading {
-  padding:12px 15px;
-  border-bottom:1px solid #174b67;
-  font-size:10px;
-  letter-spacing:3px;
-  color:#74d8f7;
-}
-.messages {
-  height:190px;
-  overflow-y:auto;
-  padding:15px;
-  font-size:13px;
-  line-height:1.6;
-}
-.message {margin-bottom:13px;overflow-wrap:anywhere}
-.message .speaker {
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#48bde9;
-  margin-bottom:3px;
-}
-.message.user .speaker {color:#b2cbd7}
-.composer {
-  display:flex;
-  gap:8px;
-  padding:10px;
-  border-top:1px solid #174b67;
-}
-.composer input {
-  min-width:0;
-  flex:1;
-  color:#dff8ff;
-  background:#061522;
-  border:1px solid #1a506b;
-  padding:13px;
-  outline:none;
-  font-size:13px;
-}
-.composer input:focus {
-  border-color:#00aaff;
-  box-shadow:0 0 10px #00aaff33;
-}
-button {
-  border:1px solid #2588ae;
-  background:linear-gradient(145deg,#0d4260,#061a2a);
-  color:#bceeff;
-  padding:10px 15px;
-  cursor:pointer;
-  font-size:11px;
-  letter-spacing:1px;
-}
-button:active {background:#12618a}
-button:disabled {opacity:.45;cursor:not-allowed}
-#micBtn {min-width:48px;font-size:17px}
-#micBtn.listening {
-  color:white;
-  background:#075d83;
-  box-shadow:0 0 15px #00aaff;
-}
-.footer {
-  text-align:center;
-  margin:20px 0;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#426b7d;
-}
-
-/* APP ACCESS PANEL */
-.access-toolbar {
-  display:flex;
-  justify-content:center;
-  margin:14px auto;
-}
-#accessPanel {
-  display:none;
-  width:100%;
-  max-width:650px;
-  margin:15px auto;
-  padding:16px;
-  border:1px solid #168fc2;
-  background:linear-gradient(145deg,#061a2aee,#020a12f5);
-  box-shadow:0 0 22px #008cff22;
-}
-#accessPanel.open {display:block;animation:appear .3s ease}
-.access-title {
-  color:#75dcff;
-  font-size:12px;
-  letter-spacing:3px;
-  text-align:center;
-  margin-bottom:8px;
-}
-.access-description {
-  color:#83aebe;
-  font-size:11px;
-  line-height:1.5;
-  text-align:center;
-  margin-bottom:15px;
-}
-.access-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-.access-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:11px;
-  border:1px solid #174b67;
-  background:#061522;
-  font-size:12px;
-  color:#c9efff;
-}
-.access-item input {
-  width:19px;
-  height:19px;
-  accent-color:#00aaff;
-}
-.access-note {
-  margin-top:14px;
-  color:#6e9caf;
-  font-size:10px;
-  line-height:1.5;
-  text-align:center;
-}
-@media(max-width:480px) {
-  .reactor-area {width:min(88vw,360px)}
-  .messages {height:170px}
-  .composer {gap:5px;padding:7px}
-  .composer input {padding:11px 8px}
-  button {padding:9px 10px}
-  .access-list {grid-template-columns:1fr}
-}
+:root{--blue:#00c8ff;--bg:#020914;--panel:rgba(4,24,43,.9);--text:#d9f5ff;--muted:#76a9c5;--line:rgba(0,200,255,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#08233b,#020914 65%,#000);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);background:rgba(0,8,18,.85);position:sticky;top:0;z-index:5}
+.brand{font-size:21px;letter-spacing:5px;color:var(--blue);font-weight:bold}
+.status{font-size:12px;color:#54e6ff}
+main{max-width:1100px;margin:auto;padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:18px;box-shadow:0 0 20px rgba(0,160,255,.07)}
+.panel h3{margin:0 0 14px;color:var(--blue);font-size:14px;letter-spacing:2px}
+.clock{text-align:center;padding:25px 5px}
+#clock{font-size:clamp(35px,8vw,58px);text-shadow:0 0 18px var(--blue)}
+#date{color:var(--muted);margin-top:8px}
+.reactor-wrap{display:flex;justify-content:center;padding:10px}
+.reactor{width:130px;height:130px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;box-shadow:0 0 20px var(--blue),inset 0 0 25px var(--blue);animation:pulse 3s infinite}
+.reactor span{font-size:35px;color:white;letter-spacing:3px}
+@keyframes pulse{50%{box-shadow:0 0 40px var(--blue),inset 0 0 35px var(--blue)}}
+#chat{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.message{padding:11px 13px;border-radius:12px;max-width:90%;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#07517a}
+.jarvis{align-self:flex-start;background:#092b42;border:1px solid var(--line)}
+.input-row{display:flex;gap:8px;margin-top:12px}
+input,button{font:inherit;border-radius:9px;padding:12px;border:1px solid var(--line)}
+input{background:#031321;color:white;min-width:0;flex:1}
+button{background:#063b5b;color:#dffaff;cursor:pointer}
+button:hover{border-color:var(--blue);box-shadow:0 0 10px #008bba}
+button.primary{background:#006eaa;border-color:var(--blue)}
+button.danger{background:#53202b}
+.small{font-size:12px;color:var(--muted)}
+.event{padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+.event strong{color:var(--blue)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.switch-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.switch-row input{flex:0;width:20px;height:20px;accent-color:var(--blue)}
+#cameraPreview{width:100%;max-height:240px;object-fit:contain;background:#000;border-radius:10px;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#47748b;font-size:11px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
 </style>
 </head>
-
 <body>
 <header>
-  STARK INDUSTRIES
-  <small>PERSONAL ARTIFICIAL INTELLIGENCE SYSTEM</small>
+  <div class="brand">J.A.R.V.I.S.</div>
+  <div class="status" id="status">STARTING SYSTEM</div>
 </header>
 
 <main>
-  <div class="reactor-area">
-    <div class="reactor">
-      <div class="outer-markings"></div>
-      <div class="armor-ring"></div>
-      <div class="inner-ring"></div>
-      <div class="core wordmark-core">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="wordMetal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff"/>
-              <stop offset=".22" stop-color="#b9e9fa"/>
-              <stop offset=".48" stop-color="#527d96"/>
-              <stop offset=".7" stop-color="#e3faff"/>
-              <stop offset="1" stop-color="#31566d"/>
-            </linearGradient>
-            <radialGradient id="wordChamber">
-              <stop offset="0" stop-color="#153b52"/>
-              <stop offset=".65" stop-color="#071a29"/>
-              <stop offset="1" stop-color="#020810"/>
-            </radialGradient>
-            <filter id="wordGlow">
-              <feGaussianBlur stdDeviation="5" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-          <circle cx="200" cy="200" r="174" fill="url(#wordChamber)" stroke="#638da5" stroke-width="8"/>
-          <circle cx="200" cy="200" r="157" fill="none" stroke="#1b536e" stroke-width="4"/>
-          <circle cx="200" cy="200" r="143" fill="none" stroke="#8bdfff" stroke-width="2" opacity=".5"/>
-          <circle cx="200" cy="200" r="128" fill="none" stroke="#00aaff" stroke-width="2" stroke-dasharray="3 9" opacity=".65"/>
-          <circle cx="200" cy="200" r="108" fill="#061b2b" stroke="#246587" stroke-width="4"/>
-          <circle cx="200" cy="200" r="95" fill="none" stroke="#00aaff" stroke-width="2" opacity=".5"/>
-          <path d="M55 200 H345" stroke="#00baff" stroke-width="2" opacity=".6" filter="url(#wordGlow)"/>
-          <g class="jarvis-wordmark" filter="url(#wordGlow)">
-            <text x="200" y="207" text-anchor="middle" textLength="310" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="39" font-weight="bold" letter-spacing="4" fill="url(#wordMetal)" stroke="#d8f7ff" stroke-width="1.2">J.A.R.V.I.S.</text>
-          </g>
-          <g fill="#9beaff" opacity=".8">
-            <circle cx="200" cy="75" r="4"/>
-            <circle cx="200" cy="325" r="4"/>
-            <circle cx="75" cy="200" r="4"/>
-            <circle cx="325" cy="200" r="4"/>
-          </g>
-          <path d="M105 95 Q200 45 295 95" fill="none" stroke="#e5faff" stroke-width="5" opacity=".18"/>
-        </svg>
-      </div>
-      <div class="bolt b1"></div><div class="bolt b2"></div>
-      <div class="bolt b3"></div><div class="bolt b4"></div>
-      <div class="bolt b5"></div><div class="bolt b6"></div>
-      <div class="bolt b7"></div><div class="bolt b8"></div>
+<section class="grid">
+  <div class="panel">
+    <h3>LOCAL SYSTEM CLOCK</h3>
+    <div class="clock">
+      <div id="clock">--:--:--</div>
+      <div id="date">Loading date...</div>
+      <div class="small" id="timezone"></div>
     </div>
-    <div class="reactor-light"></div>
   </div>
 
-  <div class="status">SYSTEM STATUS: <span id="status">ONLINE</span></div>
-
-  <div class="projection" id="projection">
-    <img id="visualImage" alt="JARVIS holographic visual">
-    <p id="imageCaption">VISUAL DATA</p>
+  <div class="panel">
+    <h3>NEURAL CORE</h3>
+    <div class="reactor-wrap"><div class="reactor"><span>J</span></div></div>
+    <div class="small" style="text-align:center" id="coreStatus">JARVIS AI READY</div>
   </div>
 
-  <div class="access-toolbar">
-    <button type="button" id="accessToggle">APP ACCESS ⚙</button>
-  </div>
-
-  <section id="accessPanel">
-    <div class="access-title">J.A.R.V.I.S. PERMISSION CENTER</div>
-    <div class="access-description">
-      Choose which services JARVIS may request to use.
-      Your choices are saved on this device.
+  <div class="panel">
+    <h3>AI COMMUNICATION</h3>
+    <div id="chat">
+      <div class="message jarvis">Good day. JARVIS systems are online. How may I assist you?</div>
     </div>
-
-    <div class="access-list">
-      <label class="access-item">Spotify <input type="checkbox" data-access="spotify"></label>
-      <label class="access-item">Google Calendar <input type="checkbox" data-access="calendar"></label>
-      <label class="access-item">Gmail <input type="checkbox" data-access="gmail"></label>
-      <label class="access-item">Google Drive <input type="checkbox" data-access="drive"></label>
-      <label class="access-item">Microphone <input type="checkbox" data-access="microphone"></label>
-      <label class="access-item">Camera <input type="checkbox" data-access="camera"></label>
-      <label class="access-item">Internet <input type="checkbox" data-access="internet"></label>
-      <label class="access-item">Notifications <input type="checkbox" data-access="notifications"></label>
-    </div>
-
-    <div class="access-note">
-      These switches store your preferences. Real access to accounts and Android features
-      still requires the relevant official connection and device permission.
-    </div>
-  </section>
-
-  <section class="chat-box">
-    <div class="chat-heading">J.A.R.V.I.S. COMMUNICATION INTERFACE</div>
-    <div class="messages" id="messages">
-      <div class="message">
-        <span class="speaker">J.A.R.V.I.S.</span>
-        Good day. All systems are operational. How may I assist you?
-      </div>
-    </div>
-    <form class="composer" id="chatForm">
-      <input id="userInput" type="text" placeholder="Speak or enter a command..." autocomplete="off">
-      <button type="button" id="micBtn" title="Voice input">🎙</button>
-      <button type="submit" id="sendBtn">SEND</button>
+    <form id="chatForm" class="input-row">
+      <input id="messageInput" placeholder="Talk to JARVIS..." autocomplete="off" required>
+      <button class="primary" type="submit">SEND</button>
     </form>
-  </section>
+    <div class="controls" style="margin-top:10px">
+      <button id="micButton">🎙 SPEAK</button>
+      <button id="stopVoice">STOP VOICE</button>
+      <button id="clearChat">CLEAR CHAT</button>
+    </div>
+    <p class="small">Voice recognition requires browser support and microphone permission.</p>
+  </div>
 
-  <div class="footer">J.A.R.V.I.S. SYSTEMS • STARK INDUSTRIES</div>
+  <div class="panel">
+    <h3>PERSONAL CALENDAR</h3>
+    <div id="calendarList"></div>
+    <form id="eventForm">
+      <input id="eventTitle" placeholder="Event name" required style="width:100%;margin:5px 0">
+      <input id="eventDate" type="datetime-local" required style="width:100%;margin:5px 0">
+      <button class="primary" type="submit" style="width:100%;margin-top:6px">ADD EVENT</button>
+    </form>
+    <p class="small">Events are saved locally in this browser.</p>
+  </div>
+
+  <div class="panel">
+    <h3>CAMERA ACCESS</h3>
+    <div class="controls">
+      <button id="startCamera">ENABLE CAMERA</button>
+      <button id="captureCamera">CAPTURE IMAGE</button>
+      <button id="stopCamera" class="danger">STOP CAMERA</button>
+    </div>
+    <video id="cameraPreview" autoplay playsinline class="hidden"></video>
+    <canvas id="cameraCanvas" class="hidden"></canvas>
+    <p class="small" id="cameraStatus">Camera is off.</p>
+    <p class="small">Images are sent to Gemini only when you send a question about the captured image.</p>
+  </div>
+
+  <div class="panel">
+    <h3>APP ACCESS PREFERENCES</h3>
+    <div>
+      <div class="switch-row">Microphone <input type="checkbox" data-access="microphone"></div>
+      <div class="switch-row">Camera <input type="checkbox" data-access="camera"></div>
+      <div class="switch-row">Spotify <input type="checkbox" data-access="spotify"></div>
+      <div class="switch-row">Google Calendar <input type="checkbox" data-access="calendar"></div>
+      <div class="switch-row">Gmail <input type="checkbox" data-access="gmail"></div>
+      <div class="switch-row">Google Drive <input type="checkbox" data-access="drive"></div>
+      <div class="switch-row">Internet <input type="checkbox" data-access="internet"></div>
+      <div class="switch-row">Notifications <input type="checkbox" data-access="notifications"></div>
+    </div>
+    <p class="small">These switches save preferences. They do not independently grant Android or account permissions.</p>
+  </div>
+
+  <div class="panel">
+    <h3>APP SHORTCUTS</h3>
+    <div class="controls">
+      <button onclick="openApp('https://open.spotify.com')">SPOTIFY</button>
+      <button onclick="openApp('https://calendar.google.com')">CALENDAR</button>
+      <button onclick="openApp('https://mail.google.com')">GMAIL</button>
+      <button onclick="openApp('https://drive.google.com')">DRIVE</button>
+      <button onclick="openApp('https://www.youtube.com')">YOUTUBE</button>
+    </div>
+    <p class="small">These shortcuts open websites; direct app control requires separate integrations.</p>
+  </div>
+</section>
 </main>
 
+<footer>J.A.R.V.I.S. PERSONAL ASSISTANT · SYSTEM INTERFACE</footer>
+
 <script>
-/* =================================
-   CONFIGURATION
-================================= */
+"use strict";
+
 const BACKEND = (
   localStorage.getItem("jarvis_backend") ||
   "https://jarvis-assistant-tuan.onrender.com"
 ).replace(/\/$/, "");
 
-const HISTORY_KEY = "jarvis_history";
-let history = [];
-
-try {
-  history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-  if (!Array.isArray(history)) history = [];
-} catch {
-  history = [];
-}
-
-const messages = document.getElementById("messages");
-const input = document.getElementById("userInput");
-const form = document.getElementById("chatForm");
-const micBtn = document.getElementById("micBtn");
-const statusText = document.getElementById("status");
-
+const $ = id => document.getElementById(id);
+let cameraStream = null;
+let capturedImage = null;
 let recognition = null;
-let listening = false;
-let silenceTimer = null;
-let isSending = false;
+let chatHistory = [];
 
-/* =================================
-   PERMISSION SYSTEM
-================================= */
-const ACCESS_KEYS = [
-  "spotify",
-  "calendar",
-  "gmail",
-  "drive",
-  "microphone",
-  "camera",
-  "internet",
-  "notifications"
-];
-
-function hasJarvisAccess(service) {
-  const saved = localStorage.getItem("jarvis_access_" + service);
-  return saved === null ? true : saved === "true";
+function getDeviceTime() {
+  const now = new Date();
+  return {
+    time: now.toLocaleTimeString(),
+    date: now.toLocaleDateString("en-PH", {
+      weekday:"long", year:"numeric", month:"long", day:"numeric"
+    }),
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    iso: now.toISOString()
+  };
 }
 
-function getJarvisPermissions() {
-  const permissions = {};
-  ACCESS_KEYS.forEach(service => {
-    permissions[service] = hasJarvisAccess(service);
+function updateClock() {
+  const t = getDeviceTime();
+  $("clock").textContent = t.time;
+  $("date").textContent = t.date;
+  $("timezone").textContent = "TIMEZONE: " + t.timezone;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+function getEvents() {
+  try { return JSON.parse(localStorage.getItem("jarvis_events") || "[]"); }
+  catch { return []; }
+}
+
+function saveEvents(events) {
+  localStorage.setItem("jarvis_events", JSON.stringify(events));
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const list = $("calendarList");
+  list.replaceChildren();
+
+  const events = getEvents()
+    .filter(e => e && e.when && new Date(e.when).getTime() >= Date.now())
+    .sort((a,b) => new Date(a.when)-new Date(b.when));
+
+  if (!events.length) {
+    list.textContent = "No upcoming events.";
+    return;
+  }
+
+  events.slice(0,10).forEach(event => {
+    const item = document.createElement("div");
+    item.className = "event";
+
+    const title = document.createElement("strong");
+    title.textContent = event.title;
+
+    const date = document.createElement("div");
+    date.textContent = new Date(event.when).toLocaleString();
+
+    const remove = document.createElement("button");
+    remove.textContent = "REMOVE";
+    remove.style.marginTop = "6px";
+    remove.onclick = () => saveEvents(getEvents().filter(e => e.id !== event.id));
+
+    item.append(title,date,remove);
+    list.appendChild(item);
   });
-  return permissions;
+}
+renderCalendar();
+
+$("eventForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const title = $("eventTitle").value.trim();
+  const when = $("eventDate").value;
+  if (!title || !when) return;
+
+  const events = getEvents();
+  events.push({id:crypto.randomUUID(),title,when});
+  saveEvents(events);
+  $("eventTitle").value = "";
+  $("eventDate").value = "";
+  addMessage("jarvis","Event added to your JARVIS calendar.");
+});
+
+function getAccess(name) {
+  return localStorage.getItem("jarvis_access_"+name) === "true";
+}
+function setAccess(name,value) {
+  localStorage.setItem("jarvis_access_"+name,String(value));
 }
 
-function saveAccessSettings() {
-  document.querySelectorAll("[data-access]").forEach(toggle => {
-    const service = toggle.dataset.access;
-    localStorage.setItem(
-      "jarvis_access_" + service,
-      String(toggle.checked)
-    );
-  });
-}
-
-function loadAccessSettings() {
-  document.querySelectorAll("[data-access]").forEach(toggle => {
-    toggle.checked = hasJarvisAccess(toggle.dataset.access);
-    toggle.addEventListener("change", () => {
-      saveAccessSettings();
-
-      if (toggle.dataset.access === "microphone" && !toggle.checked && listening && recognition) {
-        recognition.stop();
-      }
-
-      addMessage(
-        "SYSTEM",
-        toggle.dataset.access.toUpperCase() +
-        " preference " + (toggle.checked ? "enabled." : "disabled.")
-      );
-    });
-  });
-}
+document.querySelectorAll("[data-access]").forEach(input => {
+  const name = input.dataset.access;
+  input.checked = getAccess(name);
+  input.addEventListener("change", () => setAccess(name,input.checked));
+});
 
 window.JARVIS_ACCESS = {
-  check: hasJarvisAccess,
-  getAll: getJarvisPermissions
+  check:getAccess,
+  getAll:() => Object.fromEntries(
+    [...document.querySelectorAll("[data-access]")].map(x => [x.dataset.access,getAccess(x.dataset.access)])
+  )
 };
 
-const accessToggle = document.getElementById("accessToggle");
-const accessPanel = document.getElementById("accessPanel");
-
-accessToggle.addEventListener("click", () => {
-  accessPanel.classList.toggle("open");
-});
-
-loadAccessSettings();
-
-/* =================================
-   CHAT DISPLAY
-================================= */
-function addMessage(speaker, text, type = "jarvis") {
-  const item = document.createElement("div");
-  item.className = "message " + type;
-
-  const name = document.createElement("span");
-  name.className = "speaker";
-  name.textContent = speaker;
-
-  const content = document.createElement("div");
-  content.textContent = text;
-
-  item.appendChild(name);
-  item.appendChild(content);
-  messages.appendChild(item);
-  messages.scrollTop = messages.scrollHeight;
+function addMessage(type,text) {
+  const node = document.createElement("div");
+  node.className = "message "+type;
+  node.textContent = text;
+  $("chat").appendChild(node);
+  $("chat").scrollTop = $("chat").scrollHeight;
 }
 
-function setStatus(text) {
-  statusText.textContent = text;
-}
-
-function saveHistory() {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-30)));
-  } catch (error) {
-    console.warn("Could not save chat history:", error);
-  }
-}
-
-/* =================================
-   SPEECH OUTPUT
-================================= */
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
-
-  window.speechSynthesis.cancel();
+  speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-GB";
-  utterance.rate = 0.92;
-  utterance.pitch = 0.9;
-
-  const voices = window.speechSynthesis.getVoices();
-  const britishVoice = voices.find(voice =>
-    voice.lang && voice.lang.toLowerCase().startsWith("en-gb")
-  );
-
-  if (britishVoice) utterance.voice = britishVoice;
-  window.speechSynthesis.speak(utterance);
+  utterance.rate = 0.96;
+  utterance.pitch = 0.85;
+  speechSynthesis.speak(utterance);
 }
 
-/* =================================
-   IMAGE SEARCH
-================================= */
-function isImageRequest(text) {
-  return /\b(show me|show|display|find|search for|picture of|image of|photo of|visualize)\b/i.test(text);
-}
+function localCommand(message) {
+  const q = message.toLowerCase();
+  const now = new Date();
 
-function extractImageQuery(text) {
-  return text
-    .replace(/\b(jarvis|please|can you|could you|show me|show|display|find|search for|a picture of|picture of|an image of|image of|a photo of|photo of|visualize|generate an image of)\b/gi, "")
-    .replace(/[?.!,]/g, "")
-    .trim();
-}
-
-async function searchImage(query) {
-  if (!query) return;
-
-  const projection = document.getElementById("projection");
-  const image = document.getElementById("visualImage");
-  const caption = document.getElementById("imageCaption");
-
-  projection.classList.add("show");
-  caption.textContent = "SEARCHING VISUAL DATABASE...";
-  image.removeAttribute("src");
-
-  try {
-    const api =
-      "https://commons.wikimedia.org/w/api.php" +
-      "?action=query&format=json&origin=*" +
-      "&generator=search&gsrnamespace=6&gsrlimit=10" +
-      "&gsrsearch=" + encodeURIComponent(query) +
-      "&prop=imageinfo&iiprop=url&iiurlwidth=1000";
-
-    const response = await fetch(api);
-    if (!response.ok) throw new Error("Image search failed");
-
-    const data = await response.json();
-    const pages = data.query?.pages;
-
-    if (!pages) {
-      caption.textContent = "NO VISUAL DATA FOUND";
-      return;
-    }
-
-    const results = Object.values(pages);
-    const selected = results.find(page => {
-      const info = page.imageinfo?.[0];
-      const url = info?.thumburl || info?.url;
-      return url && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(url);
-    }) || results.find(page => page.imageinfo?.[0]);
-
-    const info = selected?.imageinfo?.[0];
-    const imageUrl = info?.thumburl || info?.url;
-
-    if (!imageUrl) {
-      caption.textContent = "NO DISPLAYABLE IMAGE FOUND";
-      return;
-    }
-
-    image.onload = () => {
-      caption.textContent = "VISUAL DATA: " + query.toUpperCase();
-    };
-    image.onerror = () => {
-      caption.textContent = "IMAGE COULD NOT BE DISPLAYED";
-    };
-    image.src = imageUrl;
-  } catch (error) {
-    console.error(error);
-    caption.textContent = "VISUAL DATABASE UNAVAILABLE";
-  }
-}
-
-/* =================================
-   AI CHAT CONNECTION
-================================= */
-async function sendMessage(text) {
-  text = text.trim();
-  if (!text || isSending) return;
-
-  isSending = true;
-  input.value = "";
-  addMessage("YOU", text, "user");
-
-  history.push({role:"user",content:text});
-  saveHistory();
-
-  if (isImageRequest(text)) {
-    if (hasJarvisAccess("internet")) {
-      const query = extractImageQuery(text);
-      if (query) searchImage(query);
-    } else {
-      addMessage("SYSTEM", "Internet access is disabled in App Access Settings.");
-    }
+  if (/\b(time|clock)\b/.test(q)) {
+    return "The current time is "+now.toLocaleTimeString()+".";
   }
 
-  setStatus("PROCESSING");
-  document.getElementById("sendBtn").disabled = true;
+  if (/\b(date|today|what day)\b/.test(q)) {
+    return "Today is "+now.toLocaleDateString("en-PH", {
+      weekday:"long",year:"numeric",month:"long",day:"numeric"
+    })+".";
+  }
+
+  if (/(what.*calendar|upcoming events|my events|my schedule)/.test(q)) {
+    const events = getEvents()
+      .filter(e => new Date(e.when).getTime() >= now.getTime())
+      .sort((a,b) => new Date(a.when)-new Date(b.when));
+
+    if (!events.length) return "You have no upcoming events saved in your JARVIS calendar.";
+
+    return "Your upcoming events are: "+events.slice(0,5).map(e =>
+      e.title+" on "+new Date(e.when).toLocaleString()
+    ).join("; ")+".";
+  }
+  return null;
+}
+
+async function sendMessage(message) {
+  if (!message.trim()) return;
+
+  addMessage("user",message);
+  $("messageInput").value = "";
+  $("status").textContent = "JARVIS THINKING...";
+  $("coreStatus").textContent = "PROCESSING REQUEST";
+
+  const local = localCommand(message);
+  if (local) {
+    addMessage("jarvis",local);
+    speak(local);
+    $("status").textContent = "SYSTEM ONLINE";
+    $("coreStatus").textContent = "SYSTEM READY";
+    return;
+  }
+
+  const payload = {
+    message,
+    time:getDeviceTime(),
+    calendarEvents:getEvents(),
+    permissions:window.JARVIS_ACCESS.getAll(),
+    history:chatHistory.slice(-12),
+    image:capturedImage
+  };
 
   try {
-    const response = await fetch(BACKEND + "/api/chat", {
+    const response = await fetch(BACKEND+"/api/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        message:text,
-        history:history.slice(-12),
-        permissions:getJarvisPermissions()
-      })
+      body:JSON.stringify(payload)
     });
 
-    if (!response.ok) {
-      throw new Error("AI server returned " + response.status);
-    }
-
     const data = await response.json();
-    const reply =
-      data.reply ||
-      data.response ||
-      data.message ||
-      "I apologize, sir. I could not process that request.";
+    if (!response.ok) throw new Error(data.error || "Backend request failed.");
 
-    addMessage("J.A.R.V.I.S.", reply);
-
-    history.push({role:"assistant",content:reply});
-    saveHistory();
+    const reply = data.reply || "No response was returned.";
+    addMessage("jarvis",reply);
+    chatHistory.push({role:"user",content:message});
+    chatHistory.push({role:"assistant",content:reply});
     speak(reply);
-    setStatus("ONLINE");
-
-  } catch (error) {
-    console.error(error);
-    addMessage(
-      "SYSTEM",
-      "I am unable to connect to the AI service. Please check the backend connection."
-    );
-    setStatus("CONNECTION ERROR");
-
+    capturedImage = null;
+  } catch(error) {
+    addMessage("jarvis","Connection error: "+error.message);
   } finally {
-    isSending = false;
-    document.getElementById("sendBtn").disabled = false;
-    input.focus();
+    $("status").textContent = "SYSTEM ONLINE";
+    $("coreStatus").textContent = "SYSTEM READY";
   }
 }
 
-/* =================================
-   SEND BUTTON
-================================= */
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  sendMessage(input.value);
+$("chatForm").addEventListener("submit",e => {
+  e.preventDefault();
+  sendMessage($("messageInput").value);
 });
 
-/* =================================
-   VOICE INPUT
-================================= */
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+$("clearChat").onclick = () => {
+  $("chat").innerHTML = "";
+  chatHistory = [];
+};
 
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
-  recognition.lang = "en-GB";
+  recognition.lang = "en-US";
   recognition.continuous = false;
-  recognition.interimResults = true;
+  recognition.interimResults = false;
 
   recognition.onstart = () => {
-    listening = true;
-    micBtn.classList.add("listening");
-    setStatus("LISTENING");
+    $("status").textContent = "LISTENING";
+    $("coreStatus").textContent = "VOICE INPUT ACTIVE";
   };
-
-  recognition.onresult = event => {
-    let finalText = "";
-
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      const transcript = event.results[i][0].transcript;
-      if (event.results[i].isFinal) finalText += transcript;
-    }
-
-    if (finalText.trim()) {
-      input.value = (input.value + " " + finalText).trim();
-      clearTimeout(silenceTimer);
-
-      silenceTimer = setTimeout(() => {
-        if (listening) recognition.stop();
-      }, 3000);
-    }
+  recognition.onresult = e => {
+    const text = e.results[0][0].transcript;
+    $("messageInput").value = text;
+    sendMessage(text);
   };
-
-  recognition.onerror = event => {
-    console.error("Speech recognition error:", event.error);
-    setStatus("VOICE ERROR");
-  };
-
+  recognition.onerror = e => addMessage("jarvis","Microphone error: "+e.error);
   recognition.onend = () => {
-    listening = false;
-    micBtn.classList.remove("listening");
-    clearTimeout(silenceTimer);
-
-    if (input.value.trim()) {
-      sendMessage(input.value);
-    } else {
-      setStatus("ONLINE");
-    }
+    $("status").textContent = "SYSTEM ONLINE";
+    $("coreStatus").textContent = "SYSTEM READY";
   };
-} else {
-  micBtn.disabled = true;
-  micBtn.title = "Voice recognition is not supported in this browser";
 }
 
-micBtn.addEventListener("click", () => {
-  if (!hasJarvisAccess("microphone")) {
-    addMessage("SYSTEM", "Microphone access is disabled in App Access Settings.");
+$("micButton").onclick = () => {
+  if (!getAccess("microphone")) {
+    addMessage("jarvis","Enable the microphone preference first.");
     return;
   }
-
   if (!recognition) {
-    addMessage("SYSTEM", "Voice recognition is not supported by this browser.");
+    addMessage("jarvis","Voice recognition is not supported in this browser.");
     return;
   }
+  try { recognition.start(); }
+  catch { addMessage("jarvis","Voice recognition is already active."); }
+};
 
-  if (listening) {
-    recognition.stop();
-  } else {
-    input.value = "";
-    try {
-      recognition.start();
-    } catch (error) {
-      console.error(error);
-    }
+$("stopVoice").onclick = () => {
+  speechSynthesis.cancel();
+  if (recognition) recognition.stop();
+};
+
+$("startCamera").onclick = async () => {
+  if (!getAccess("camera")) {
+    $("cameraStatus").textContent = "Enable the camera preference first.";
+    return;
   }
-});
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    $("cameraPreview").srcObject = cameraStream;
+    $("cameraPreview").classList.remove("hidden");
+    $("cameraStatus").textContent = "Camera active.";
+  } catch(error) {
+    $("cameraStatus").textContent = "Camera error: "+error.message;
+  }
+};
 
-/* =================================
-   RESTORE RECENT CHAT
-================================= */
-if (history.length) {
-  messages.innerHTML = "";
-
-  history.slice(-12).forEach(item => {
-    if (!item.content) return;
-
-    if (item.role === "user") {
-      addMessage("YOU", item.content, "user");
-    } else {
-      addMessage("J.A.R.V.I.S.", item.content);
-    }
-  });
-}
-
-/* =================================
-   LOAD SPEECH VOICES
-================================= */
-if ("speechSynthesis" in window) {
-  window.speechSynthesis.getVoices();
-
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
+$("captureCamera").onclick = () => {
+  if (!cameraStream) {
+    $("cameraStatus").textContent = "Enable the camera first.";
+    return;
+  }
+  const video = $("cameraPreview");
+  const canvas = $("cameraCanvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video,0,0);
+  capturedImage = {
+    mimeType:"image/jpeg",
+    data:canvas.toDataURL("image/jpeg",0.8).split(",")[1]
   };
+  $("cameraStatus").textContent = "Image captured. Ask JARVIS a question about it.";
+};
+
+$("stopCamera").onclick = () => {
+  if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+  cameraStream = null;
+  $("cameraPreview").srcObject = null;
+  $("cameraPreview").classList.add("hidden");
+  $("cameraStatus").textContent = "Camera stopped.";
+};
+
+function openApp(url) {
+  window.open(url,"_blank","noopener,noreferrer");
 }
+
+window.JARVIS_DEVICE = {
+  getTime:getDeviceTime,
+  getCalendar:getEvents,
+  getAccess:() => window.JARVIS_ACCESS.getAll()
+};
+
+fetch(BACKEND+"/api/health")
+  .then(r => r.json())
+  .then(data => {
+    $("status").textContent = data.status === "ok" ? "BACKEND CONNECTED" : "BACKEND CHECK";
+  })
+  .catch(() => $("status").textContent = "BACKEND OFFLINE");
 </script>
 </body>
 </html>
