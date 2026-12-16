@@ -82,7 +82,7 @@ async function ask(text){
  addMessage('YOU',text);history.push({role:'user',content:text});saveHistory();setStatus('PROCESSING');
  let answer='';
  try{
-  if(backend){const r=await fetch(backend.replace(/\/$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-12)})});if(!r.ok)throw new Error('Backend returned '+r.status);const data=await r.json();answer=data.reply||'I could not form a response.'}
+  if(backend){const r=await fetch(backend.replace(/\/$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});if(!r.ok)throw new Error('Backend returned '+r.status);const data=await r.json();answer=data.reply||'I could not form a response.'}
   else {answer=localReply(text)}
  }catch(e){answer='I cannot reach the AI service right now. Check your backend connection. You can still use Google Search.'}
  addMessage('JARVIS',answer);history.push({role:'assistant',content:answer});saveHistory();busy=false;await speak(answer);
