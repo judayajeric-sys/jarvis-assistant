@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061a35"><title>J.A.R.V.I.S.</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123d69,#061326 55%,#020812);color:#d9f5ff;font:16px system-ui;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px}.top{text-align:center;padding:24px 0}.orb{width:112px;height:112px;border:2px solid #38cfff;border-radius:50%;margin:8px auto 18px;box-shadow:0 0 22px #19bfff,inset 0 0 22px #19bfff;display:grid;place-items:center;color:#76e8ff;font-size:28px;animation:pulse 3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 38px #19bfff,inset 0 0 30px #19bfff;transform:scale(1.04)}}
+h1{letter-spacing:5px;margin:0}small{color:#83b9d3}.panel{background:#071d34cc;border:1px solid #1c6384;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 8px 30px #0005}
+textarea,input{width:100%;background:#031326;color:#e7faff;border:1px solid #28617e;border-radius:10px;padding:12px;font:inherit;margin:6px 0}
+button{background:#087eaa;color:white;border:1px solid #42cfff;border-radius:10px;padding:11px 14px;font-weight:650;margin:5px 4px 5px 0}
+button.secondary{background:#102c46}#chat{min-height:95px;white-space:pre-wrap;color:#c9f3ff}.muted{color:#8bb3c8;font-size:13px}.memory{font-size:14px;color:#b7e8f7}
+</style></head>
+<body><main>
+<header class="top"><div class="orb">J</div><h1>J.A.R.V.I.S.</h1><small>PERSONAL ASSISTANT • ANDROID EDITION</small></header>
+<section class="panel"><b>Assistant</b><div id="chat">Systems online. Hello, sir. This is the starter edition.</div>
+<textarea id="prompt" rows="2" placeholder="Type a message or ask me to remember something..."></textarea>
+<button id="send">Send</button><button class="secondary" id="listen">🎙 Speak</button><button class="secondary" id="speak">🔊 Read response</button>
+<p class="muted">Starter mode: replies are local and rule-based. A real AI brain needs a separately hosted, secured backend.</p></section>
+<section class="panel"><b>Memory notes</b><textarea id="note" rows="2" placeholder="A preference or fact to save on this device"></textarea><button id="save">Save memory</button><div class="memory" id="memories"></div></section>
+<section class="panel"><b>Alarm</b><input id="alarmTime" type="time"><input id="alarmLabel" placeholder="Alarm label (optional)"><button id="setAlarm">Set alarm</button><div id="alarmStatus" class="muted">Keep this page open for the alarm to work.</div></section>
+<section class="panel"><b>Google Search</b><input id="search" placeholder="What should I search?"><button id="searchBtn">Search Google</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let lastReply="Systems online. Hello, sir.";let alarmTimer=null;
+function notes(){try{return JSON.parse(localStorage.jarvisNotes||"[]")}catch{return []}}
+function showNotes(){$("memories").innerHTML=notes().map((n,i)=>`${i+1}. ${escapeHtml(n)}`).join("<br>")||"No saved notes yet."}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function reply(q){let s=q.toLowerCase(),m=notes();if(s.includes("remember"))return "I can save a note on this device. Use the Memory Notes box below.";if(s.includes("what do you know")||s.includes("my memories"))return m.length?"Your saved notes: "+m.join("; "):"I don't have any saved notes yet.";if(s.includes("hello")||s.includes("hi"))return "Hello, sir. How can I help?";if(s.includes("time"))return "Your device time is "+new Date().toLocaleTimeString()+".";
+return "I can help with basic local commands in this starter version. For broader questions, use Google Search below. My saved notes are available on this device."}
+function send(){let q=$("prompt").value.trim();if(!q)return;lastReply=reply(q);$("chat").textContent="You: "+q+"\n\nJ.A.R.V.I.S.: "+lastReply;$("prompt").value=""}
+$("send").onclick=send;$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("save").onclick=()=>{let n=$("note").value.trim();if(!n)return;let a=notes();a.push(n);localStorage.jarvisNotes=JSON.stringify(a);$("note").value="";showNotes()};
+$("speak").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastReply))}};
+$("listen").onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("chat").textContent="Speech recognition is not supported in this browser. Try Chrome.";return}let r=new R();r.lang="en-US";r.onresult=e=>{$("prompt").value=e.results[0][0].transcript;send()};r.start()};
+$("searchBtn").onclick=()=>{let q=$("search").value.trim();if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener")};
+$("setAlarm").onclick=()=>{if(alarmTimer)clearTimeout(alarmTimer);let t=$("alarmTime").value;if(!t)return;let [h,m]=t.split(":").map(Number),now=new Date(),at=new Date();at.setHours(h,m,0,0);if(at<=now)at.setDate(at.getDate()+1);let ms=at-now;$("alarmStatus").textContent="Alarm set for "+at.toLocaleString()+". Keep this page open.";alarmTimer=setTimeout(()=>{let label=$("alarmLabel").value||"Your alarm";$("alarmStatus").textContent="ALARM: "+label;if("Notification"in window&&Notification.permission==="granted")new Notification("J.A.R.V.I.S. alarm",{body:label});alert("J.A.R.V.I.S. alarm: "+label);if("speechSynthesis"in window)speechSynthesis.speak(new SpeechSynthesisUtterance(label))},ms);if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()};
+showNotes();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
