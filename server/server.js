@@ -88,8 +88,7 @@ app.post("/api/chat", async (req, res) => {
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
-              text: "You are JARVIS, a helpful, intelligent, polite personal AI assistant. Speak naturally and clearly. Keep responses conversational and concise."
-            }]
+              text: "You are JARVIS, a highly intelligent personal AI assistant. Always answer the user's latest question directly. Understand the full conversation, but never let old messages override the latest request. If a question is unclear, ask for clarification instead of guessing. Never invent facts. Speak naturally, politely, and concisely. Address the user as sir. Respond in the same language the user uses."}]},
           },
           contents,
           generationConfig: {
