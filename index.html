@@ -3,465 +3,331 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020914">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06152b">
 <title>J.A.R.V.I.S.</title>
 
 <style>
 :root {
-  --cyan: #48ddff;
-  --blue: #078bff;
-  --muted: #8eb7ce;
+  --cyan:#5be3ff;
+  --blue:#168dff;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 40%, #0a3150, #041526 48%, #020711 85%);
-  color: #e8f9ff;
-  font-family: Arial, sans-serif;
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 35%,#123e61 0,#071b31 45%,#020914 100%);
+  color:#eafaff;
+  font-family:Arial,sans-serif;
 }
 
-.app {
-  width: min(100%, 700px);
-  min-height: 100vh;
-  margin: auto;
-  padding: 15px 14px calc(20px + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+main {
+  width:min(100%,700px);
+  min-height:100vh;
+  margin:auto;
+  padding:20px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 2px 13px;
-  border-bottom: 1px solid #1a5678;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:10px 2px 15px;
+  border-bottom:1px solid #235d7d;
 }
 
 .brand {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #79c9ed;
-  font-weight: bold;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
 }
 
 .status {
-  font-size: 10px;
-  color: #55ffad;
-  letter-spacing: 1px;
+  color:#8beaff;
+  font-size:10px;
+  letter-spacing:2px;
 }
 
-.hologram {
-  min-height: 310px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+.hero {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:25px 0 12px;
 }
 
-.reactor {
-  width: min(75vw, 290px);
-  aspect-ratio: 1;
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle,
-      #d9ffff 0%,
-      #53eaff 3%,
-      #087bc6 13%,
-      #06294a 34%,
-      transparent 68%);
-  filter: drop-shadow(0 0 24px #00aaff);
+.orb {
+  width:min(62vw,260px);
+  aspect-ratio:1;
+  border-radius:50%;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#164b70 0,#092944 42%,#061a30 65%,transparent 72%);
+  filter:drop-shadow(0 0 25px #168dff88);
 }
 
-.reactor::before,
-.reactor::after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border: 2px solid #37cfff;
-  border-radius: 50%;
-  box-shadow: 0 0 15px #00baff, inset 0 0 16px #008cff;
-  animation: rotate 15s linear infinite;
+.orb:before,
+.orb:after {
+  content:"";
+  position:absolute;
+  inset:5%;
+  border:1px solid #5be3ff99;
+  border-radius:50%;
+  box-shadow:0 0 18px #168dff66,inset 0 0 18px #168dff33;
+  animation:spin 14s linear infinite;
 }
 
-.reactor::after {
-  inset: 15%;
-  border-style: dashed;
-  animation: rotate 22s linear infinite reverse;
-}
-
-.ring {
-  position: absolute;
-  inset: -5%;
-  border: 1px solid #35cfff77;
-  border-radius: 50%;
-  transform: scaleY(.48) rotate(25deg);
-  box-shadow: 0 0 14px #00aaff55;
-  animation: rotate 18s linear infinite;
-}
-
-.ring.two {
-  inset: 10%;
-  transform: scaleY(.55) rotate(-35deg);
-  animation-duration: 12s;
-  animation-direction: reverse;
+.orb:after {
+  inset:15%;
+  border-style:dashed;
+  animation:spin 22s linear infinite reverse;
 }
 
 .core {
-  position: absolute;
-  width: 35%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, #9af8ff 18%, #10aaff 48%, #06335c 80%);
-  box-shadow: 0 0 25px #39eaff, 0 0 55px #078bff;
-  animation: pulse 2s ease-in-out infinite;
+  width:34%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0,#5be3ff 20%,#168dff 52%,#052b54 78%);
+  box-shadow:0 0 24px #5be3ff,0 0 60px #168dff;
+  animation:pulse 2s ease-in-out infinite;
 }
 
-.center-title {
-  z-index: 3;
-  position: relative;
-  font-size: clamp(17px, 5vw, 23px);
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: white;
-  text-shadow: 0 0 8px #48ddff, 0 0 20px #078bff;
-  white-space: nowrap;
+.orb.listening .core {
+  animation:pulse .65s ease-in-out infinite;
 }
 
-.reactor.listening .core {
-  animation-duration: .65s;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
+@keyframes spin {
+  to { transform:rotate(360deg); }
 }
 
 @keyframes pulse {
   50% {
-    transform: scale(1.12);
-    filter: brightness(1.5);
+    transform:scale(1.13);
+    box-shadow:0 0 38px #5be3ff,0 0 80px #168dff;
   }
 }
 
-.subtitle {
-  text-align: center;
-  color: #83dfff;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: -7px;
+/* Larger, darker JARVIS lettering */
+h1 {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:7px;
+  margin:15px 0 5px;
+  color:#07518f;
+  text-shadow:0 0 5px #168dff66,0 0 15px #168dff55;
+}
+
+.sub {
+  font-size:11px;
+  color:#91b7ce;
+  letter-spacing:2px;
+  text-align:center;
 }
 
 .panel {
-  background: rgba(3, 20, 38, .85);
-  border: 1px solid #17618b;
-  border-radius: 12px;
-  padding: 13px;
+  width:100%;
+  border:1px solid #235d7d;
+  background:#061a2bd9;
+  border-radius:15px;
+  padding:13px;
+  box-shadow:0 8px 26px #0005;
 }
 
-.panel-title {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--cyan);
-  margin-bottom: 10px;
+.label {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--cyan);
+  margin-bottom:9px;
 }
 
-.chat {
-  height: 145px;
-  overflow-y: auto;
-  font-size: 13px;
-  line-height: 1.5;
+#chat {
+  height:185px;
+  overflow:auto;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.msg { margin-bottom: 12px; }
-
+.msg { margin-bottom:12px; }
 .msg b {
-  display: block;
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 3px;
+  font-size:11px;
+  color:var(--cyan);
 }
-
 .msg p {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  margin:3px 0 0;
+  white-space:pre-wrap;
 }
 
 .controls {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
 }
 
 button {
-  border: 1px solid #1b78a6;
-  background: linear-gradient(180deg, #0b3857, #061a30);
-  color: #bdefff;
-  border-radius: 9px;
-  min-height: 52px;
-  font-size: 10px;
-  letter-spacing: .5px;
-  font-weight: bold;
+  border:1px solid #398bb2;
+  border-radius:11px;
+  padding:13px 10px;
+  background:linear-gradient(#123e61,#092641);
+  color:#effbff;
+  font-weight:bold;
+  font-size:12px;
 }
 
-button:active {
-  transform: scale(.97);
-  filter: brightness(1.3);
+button.primary {
+  background:linear-gradient(#087fb5,#07517f);
+  border-color:#65e6ff;
+  box-shadow:0 0 18px #168dff44;
 }
 
-button:disabled { opacity: .5; }
+button:disabled { opacity:.5; }
 
-.composer {
-  display: flex;
-  gap: 8px;
+.entry {
+  display:flex;
+  gap:8px;
 }
 
-input {
-  width: 100%;
-  min-width: 0;
-  background: #031426;
-  border: 1px solid #1a5d82;
-  border-radius: 9px;
-  padding: 13px;
-  color: white;
-  outline: none;
+.entry input,
+.settings input {
+  min-width:0;
+  width:100%;
+  background:#031426;
+  border:1px solid #245878;
+  border-radius:9px;
+  color:white;
+  padding:12px;
 }
 
-.send {
-  padding: 0 17px;
-  border-color: var(--cyan);
-  background: #07527b;
-}
+.entry input { flex:1; }
 
-.voice-box {
-  border: 1px solid #1677a6;
-  background: #03182a;
-  padding: 12px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.voice-title {
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.note {
-  font-size: 10px;
-  color: #9fc8dc;
-  line-height: 1.5;
-}
-
-.wave {
-  display: flex;
-  height: 22px;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin: 7px;
-}
-
-.wave i {
-  width: 3px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--cyan);
-  animation: wave .8s ease-in-out infinite alternate;
-}
-
-.wave i:nth-child(2n) { animation-delay: .2s; }
-.wave i:nth-child(3n) { animation-delay: .4s; }
-
-@keyframes wave {
-  to { height: 21px; }
-}
-
-details {
-  border: 1px solid #174c6d;
-  border-radius: 10px;
-  padding: 12px;
-  background: #041729;
-}
-
-summary {
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 1px;
-  cursor: pointer;
+.small {
+  font-size:11px;
+  color:#91b1c6;
+  line-height:1.5;
 }
 
 .settings {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
+  display:grid;
+  gap:8px;
 }
 
 .settings label {
-  color: #a8c9da;
-  font-size: 10px;
+  font-size:11px;
+  color:#a6cada;
 }
 
-.save {
-  padding: 12px;
-}
+summary { cursor:pointer; }
 
 footer {
-  text-align: center;
-  color: #527b96;
-  font-size: 9px;
-  letter-spacing: 1px;
-  margin-top: auto;
-}
-
-@media(max-width:380px) {
-  .hologram { min-height: 270px; }
-  .controls { gap: 5px; }
-  button { font-size: 9px; }
+  color:#527b96;
+  font-size:10px;
+  margin-top:auto;
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+<main>
 
 <header>
   <div class="brand">STARK INDUSTRIES // PERSONAL AI</div>
-  <div class="status" id="status">● STANDBY</div>
+  <div class="status" id="status">STANDBY</div>
 </header>
 
-<section>
-  <div class="hologram">
-    <div class="reactor" id="reactor">
-      <div class="ring"></div>
-      <div class="ring two"></div>
-      <div class="core"></div>
-      <div class="center-title">J.A.R.V.I.S.</div>
-    </div>
+<section class="hero">
+  <div class="orb" id="orb">
+    <div class="core"></div>
   </div>
-  <div class="subtitle" id="subtitle">PERSONAL AI SYSTEM</div>
+
+  <h1>J.A.R.V.I.S.</h1>
+  <div class="sub" id="hint">VOICE INTERFACE READY</div>
 </section>
 
-<section class="panel">
-  <div class="panel-title">CONVERSATION LOG</div>
-  <div class="chat" id="chat" aria-live="polite">
-    <div class="msg">
-      <b>J.A.R.V.I.S.</b>
-      <p>Good evening, sir. All systems are standing by. How may I assist you?</p>
-    </div>
-  </div>
+<section class="panel" id="conversation" hidden>
+  <div class="label">CONVERSATION</div>
+  <div id="chat" aria-live="polite"></div>
 </section>
 
 <div class="controls">
-  <button id="start">◉ TALK</button>
-  <button id="search">⌕ SEARCH</button>
-  <button id="historyBtn">▤ HISTORY</button>
-  <button id="settingsBtn">⚙ SETTINGS</button>
+  <button class="primary" id="mic">🎙 MICROPHONE</button>
+  <button id="test">TEST VOICE</button>
+  <button id="search">GOOGLE SEARCH</button>
+  <button id="stop">STOP VOICE</button>
 </div>
 
-<div class="composer">
-  <input id="prompt" placeholder="Speak or type to JARVIS..." autocomplete="off">
-  <button class="send" id="send">SEND</button>
-</div>
-
-<div class="voice-box">
-  <div class="voice-title" id="voiceTitle">VOICE INTERFACE STANDBY</div>
-  <div class="wave">
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i>
+<section class="panel">
+  <div class="label">TEXT INPUT</div>
+  <div class="entry">
+    <input id="prompt" placeholder="Type a message..." autocomplete="off">
+    <button id="send">SEND</button>
   </div>
-  <p class="note" id="voiceNote">Tap TALK to activate voice input.</p>
-</div>
+</section>
 
-<button id="stop" style="width:100%">■ STOP VOICE</button>
-
-<details id="settings">
-  <summary>VOICE & BACKEND CONNECTION</summary>
+<details class="panel">
+  <summary class="label">SETTINGS / BACKEND</summary>
   <div class="settings">
     <label>
       Backend URL
       <input id="backend" placeholder="https://your-backend.onrender.com">
     </label>
-    <button class="save" id="save">SAVE CONNECTION</button>
-    <p class="note">Your API keys remain on your server.</p>
   </div>
+  <p class="small">
+    Your private API keys must remain on your backend server.
+  </p>
+  <button id="save">SAVE SETTINGS</button>
+  <button id="check">CHECK AI CONNECTION</button>
 </details>
 
-<footer>J.A.R.V.I.S. // STARK INDUSTRIES</footer>
+<footer>J.A.R.V.I.S. // PERSONAL AI ASSISTANT</footer>
 
-</div>
+</main>
 
 <script>
-const $ = id => document.getElementById(id);
+const el = id => document.getElementById(id);
 
-let backend = localStorage.getItem("jarvis_backend") || "";
-let history = JSON.parse(localStorage.getItem("jarvis_history") || "[]");
+const DEFAULT_BACKEND = "https://jarvis-assistant-tuan.onrender.com";
 
+let backend = localStorage.getItem("jarvis_backend") || DEFAULT_BACKEND;
 let listening = false;
 let busy = false;
 let rec = null;
-let restartTimer = null;
-let currentAudio = null;
+let micStream = null;
 
-$("backend").value = backend;
+el("backend").value = backend;
 
-/* PRIVATE TIME AND DATE
-   Nothing is displayed on the interface.
-*/
-function getJarvisDateTime() {
-  const now = new Date();
+const history = JSON.parse(
+  localStorage.getItem("jarvis_history") || "[]"
+);
 
-  return {
-    date: now.toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    }),
-    time: now.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }),
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    iso: now.toISOString()
-  };
+function status(value) {
+  el("status").textContent = value;
 }
 
-function setStatus(value) {
-  $("status").textContent = "● " + value;
+function showChat() {
+  el("conversation").hidden = false;
 }
 
-function setMode(mode) {
-  $("reactor").classList.toggle("listening", mode === "listening");
+function add(who, message) {
+  showChat();
 
-  $("voiceTitle").textContent =
-    mode === "listening" ? "LISTENING..." :
-    mode === "speaking" ? "JARVIS SPEAKING" :
-    "VOICE INTERFACE STANDBY";
-}
-
-function add(who, text) {
   const d = document.createElement("div");
   const b = document.createElement("b");
   const p = document.createElement("p");
 
   d.className = "msg";
   b.textContent = who;
-  p.textContent = text;
+  p.textContent = message;
 
   d.append(b, p);
-  $("chat").append(d);
-  $("chat").scrollTop = $("chat").scrollHeight;
+  el("chat").append(d);
+  el("chat").scrollTop = el("chat").scrollHeight;
 }
 
 function saveHistory() {
@@ -471,341 +337,313 @@ function saveHistory() {
   );
 }
 
-function stopSpeech() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-    currentAudio = null;
+function stopMicStream() {
+  if (micStream) {
+    micStream.getTracks().forEach(track => track.stop());
+    micStream = null;
   }
-
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-}
-
-function browserSpeak(text) {
-  if (!("speechSynthesis" in window)) return;
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = .94;
-  utterance.pitch = .9;
-
-  utterance.onstart = () => {
-    setStatus("SPEAKING");
-    setMode("speaking");
-  };
-
-  utterance.onend = () => {
-    setStatus(listening ? "LISTENING" : "STANDBY");
-    setMode(listening ? "listening" : "");
-  };
-
-  speechSynthesis.speak(utterance);
 }
 
 async function speak(text) {
-  stopSpeech();
+  try {
+    const response = await fetch(
+      backend.replace(/\/$/, "") + "/api/tts",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text})
+      }
+    );
 
-  if (backend) {
-    try {
-      setStatus("GENERATING VOICE");
+    if (!response.ok) throw new Error("TTS error");
 
-      const response = await fetch(
-        backend.replace(/\/$/, "") + "/api/tts",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text })
-        }
-      );
+    const blob = await response.blob();
+    const audioUrl = URL.createObjectURL(blob);
+    const audio = new Audio(audioUrl);
 
-      if (!response.ok) throw Error("TTS unavailable");
+    status("SPEAKING");
 
-      const blob = await response.blob();
-      const audio = new Audio(URL.createObjectURL(blob));
+    audio.onended = () => {
+      URL.revokeObjectURL(audioUrl);
+      if (listening) startRecognition();
+      else status("STANDBY");
+    };
 
-      currentAudio = audio;
+    await audio.play();
 
-      audio.onplay = () => {
-        setStatus("SPEAKING");
-        setMode("speaking");
+  } catch (error) {
+    console.error("TTS:", error);
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.94;
+      utterance.pitch = 0.9;
+
+      utterance.onend = () => {
+        if (listening) startRecognition();
+        else status("STANDBY");
       };
 
-      audio.onended = () => {
-        currentAudio = null;
-        setStatus(listening ? "LISTENING" : "STANDBY");
-        setMode(listening ? "listening" : "");
-      };
-
-      await audio.play();
-      return;
-
-    } catch (error) {
-      console.warn("TTS error:", error);
+      speechSynthesis.speak(utterance);
     }
   }
-
-  browserSpeak(text);
 }
 
-/* AI REQUEST WITH PRIVATE DATE AND TIME */
+async function ask(message) {
+  message = message.trim();
 
-async function ask(text) {
-  text = text.trim();
-
-  if (!text || busy) return;
+  if (!message || busy) return;
 
   busy = true;
 
   if (rec) {
-    try { rec.stop(); } catch (e) {}
+    try { rec.stop(); } catch(e) {}
   }
 
-  add("YOU", text);
-
-  history.push({
-    role: "user",
-    content: text
-  });
-
+  add("YOU", message);
+  history.push({role:"user",content:message});
   saveHistory();
-  setStatus("THINKING");
 
-  $("voiceNote").textContent = "Processing your request...";
-
-  let reply;
+  status("CONNECTING TO AI");
 
   try {
-    if (!backend) throw Error("Backend not connected");
-
-    const privateTime = getJarvisDateTime();
-
-    const privateContext =
-      "\n\nPRIVATE CURRENT DATE AND TIME CONTEXT:\n" +
-      "Date: " + privateTime.date + "\n" +
-      "Time: " + privateTime.time + "\n" +
-      "Timezone: " + privateTime.timezone + "\n" +
-      "ISO timestamp: " + privateTime.iso + "\n" +
-      "Use this context when answering date and time questions. " +
-      "Do not display this context unless the user asks about it.";
-
     const response = await fetch(
       backend.replace(/\/$/, "") + "/api/chat",
       {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: text + privateContext,
-          history: history.slice(-12),
-          currentDateTime: privateTime
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          message,
+          history:history.slice(-12)
         })
       }
     );
 
+    const data = await response.json().catch(() => ({}));
+
     if (!response.ok) {
-      throw Error("Chat backend unavailable");
+      throw new Error(
+        data.error || data.message || "Backend HTTP " + response.status
+      );
     }
 
-    const data = await response.json();
+    const reply = data.reply || data.response || data.text;
 
-    reply = data.reply || "I couldn't generate a response.";
+    if (!reply) {
+      throw new Error("Backend did not return a reply.");
+    }
 
-  } catch (error) {
-    console.error(error);
+    add("JARVIS", reply);
+    history.push({role:"assistant",content:reply});
+    saveHistory();
 
-    reply = backend
-      ? "I cannot reach the AI service. Please check the backend connection."
-      : "Please connect the backend URL in Settings to activate my AI systems.";
+    busy = false;
+    await speak(reply);
+
+  } catch(error) {
+    console.error("AI connection:", error);
+
+    add(
+      "JARVIS",
+      "AI connection failed: " + error.message +
+      ". Check the backend server and Gemini API configuration."
+    );
+
+    busy = false;
+    status("AI CONNECTION ERROR");
+
+    if (listening) startRecognition();
   }
-
-  add("J.A.R.V.I.S.", reply);
-
-  history.push({
-    role: "assistant",
-    content: reply
-  });
-
-  saveHistory();
-
-  busy = false;
-
-  $("voiceNote").textContent =
-    "JARVIS is ready for your next request.";
-
-  await speak(reply);
 }
 
-/* VOICE RECOGNITION */
-
-function startRecognition() {
-  if (!listening || rec || busy) return;
-
-  const SR =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!SR) {
-    setStatus("VOICE INPUT UNSUPPORTED");
-    $("voiceNote").textContent =
-      "Use Chrome on Android and allow microphone permission.";
+async function startMicrophone() {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+    add("JARVIS", "Microphone requires a secure HTTPS page.");
     return;
   }
 
   try {
-    const recognition = new SR();
+    status("REQUESTING MICROPHONE");
 
-    rec = recognition;
-    recognition.lang = "en-US";
-    recognition.continuous = false;
-    recognition.interimResults = false;
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio:true
+    });
 
-    recognition.onstart = () => {
-      setStatus("LISTENING");
-      setMode("listening");
-      $("voiceNote").textContent = "I'm listening, sir.";
+    const SR = window.SpeechRecognition ||
+               window.webkitSpeechRecognition;
+
+    if (!SR) {
+      stopMicStream();
+      add("JARVIS",
+        "Microphone permission granted, but speech recognition is not supported in this browser. Try Chrome on Android."
+      );
+      status("VOICE INPUT UNSUPPORTED");
+      return;
+    }
+
+    listening = true;
+    el("mic").textContent = "🎙 MICROPHONE ON";
+    startRecognition();
+
+  } catch(error) {
+    console.error("Microphone:", error);
+
+    status("MICROPHONE BLOCKED");
+
+    add("JARVIS",
+      "Microphone access was not granted. Check your browser's microphone permission."
+    );
+  }
+}
+
+function startRecognition() {
+  if (!listening || busy) return;
+
+  const SR = window.SpeechRecognition ||
+             window.webkitSpeechRecognition;
+
+  if (!SR) return;
+
+  try {
+    rec = new SR();
+    rec.lang = "en-US";
+    rec.continuous = false;
+    rec.interimResults = false;
+
+    rec.onstart = () => {
+      status("LISTENING");
+      el("orb").classList.add("listening");
+      el("hint").textContent = "LISTENING — SPEAK NOW";
     };
 
-    recognition.onresult = event => {
-      const text =
-        event.results[event.results.length - 1][0].transcript.trim();
+    rec.onresult = event => {
+      const text = event.results[
+        event.results.length - 1
+      ][0].transcript.trim();
 
       if (text) ask(text);
     };
 
-    recognition.onerror = event => {
+    rec.onerror = event => {
+      console.error("Speech recognition:", event.error);
+
       if (event.error === "not-allowed") {
         listening = false;
-        $("start").textContent = "◉ TALK";
-        setStatus("MICROPHONE BLOCKED");
-        $("voiceNote").textContent =
-          "Please allow microphone permission in your browser.";
+        stopMicStream();
+        status("MICROPHONE PERMISSION DENIED");
+        el("mic").textContent = "🎙 MICROPHONE";
       }
     };
 
-    recognition.onend = () => {
-      if (rec === recognition) rec = null;
+    rec.onend = () => {
+      el("orb").classList.remove("listening");
 
       if (listening && !busy) {
-        clearTimeout(restartTimer);
-        restartTimer = setTimeout(startRecognition, 700);
+        setTimeout(startRecognition, 700);
       }
     };
 
-    recognition.start();
+    rec.start();
 
-  } catch (error) {
-    rec = null;
-
-    if (listening) {
-      restartTimer = setTimeout(startRecognition, 1000);
-    }
+  } catch(error) {
+    console.error(error);
+    status("VOICE ERROR");
   }
-}
-
-function startVoice() {
-  if (listening) return;
-
-  listening = true;
-  $("start").textContent = "● LISTENING";
-
-  startRecognition();
 }
 
 function stopVoice() {
   listening = false;
 
-  clearTimeout(restartTimer);
-
   if (rec) {
-    try { rec.stop(); } catch (e) {}
-    rec = null;
+    try { rec.stop(); } catch(e) {}
   }
 
-  stopSpeech();
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
-  $("start").textContent = "◉ TALK";
-  setStatus("STANDBY");
-  setMode("");
+  stopMicStream();
 
-  $("voiceNote").textContent = "Voice mode paused.";
+  el("orb").classList.remove("listening");
+  el("mic").textContent = "🎙 MICROPHONE";
+  el("hint").textContent = "VOICE INTERFACE READY";
+
+  status("STANDBY");
 }
 
-/* BUTTONS */
-
-$("start").onclick = () => {
-  if (listening) stopVoice();
-  else startVoice();
+el("mic").onclick = () => {
+  if (listening) {
+    stopVoice();
+  } else {
+    startMicrophone();
+  }
 };
 
-$("stop").onclick = stopVoice;
+el("stop").onclick = stopVoice;
 
-$("send").onclick = () => {
-  const text = $("prompt").value.trim();
-  $("prompt").value = "";
+el("send").onclick = () => {
+  const text = el("prompt").value;
+  el("prompt").value = "";
   ask(text);
 };
 
-$("prompt").addEventListener("keydown", event => {
-  if (event.key === "Enter") $("send").click();
+el("prompt").addEventListener("keydown", event => {
+  if (event.key === "Enter") el("send").click();
 });
 
-$("search").onclick = () => {
-  const query = prompt("What should I search for?");
+el("test").onclick = () => {
+  speak("Good evening. I am JARVIS. Voice systems are ready.");
+};
 
+el("search").onclick = () => {
+  const query = prompt("What would you like me to search?");
   if (query) {
     window.open(
-      "https://www.google.com/search?q=" + encodeURIComponent(query),
-      "_blank",
-      "noopener"
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(query),
+      "_blank"
     );
   }
 };
 
-$("historyBtn").onclick = () => {
-  $("chat").innerHTML = "";
-
-  if (!history.length) {
-    add("J.A.R.V.I.S.", "No saved conversation history.");
-    return;
-  }
-
-  for (const item of history) {
-    add(
-      item.role === "user" ? "YOU" : "J.A.R.V.I.S.",
-      item.content
-    );
-  }
-};
-
-$("settingsBtn").onclick = () => {
-  $("settings").open = !$("settings").open;
-  $("settings").scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-};
-
-$("save").onclick = () => {
-  backend = $("backend").value.trim().replace(/\/$/, "");
+el("save").onclick = () => {
+  backend = el("backend").value.trim().replace(/\/$/, "");
 
   localStorage.setItem("jarvis_backend", backend);
 
-  add(
-    "J.A.R.V.I.S.",
-    backend
-      ? "Backend connection saved."
-      : "Backend connection cleared."
-  );
+  add("JARVIS", "Backend address saved.");
 };
 
-/* RESTORE HISTORY */
+el("check").onclick = async () => {
+  status("CHECKING CONNECTION");
 
-for (const item of history) {
+  try {
+    const response = await fetch(
+      backend.replace(/\/$/, "") + "/health"
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    add("JARVIS", "Backend responded successfully: " +
+      JSON.stringify(data));
+
+    status("BACKEND ONLINE");
+
+  } catch(error) {
+    add("JARVIS", "Backend check failed: " + error.message);
+    status("BACKEND ERROR");
+  }
+};
+
+for (const message of history) {
   add(
-    item.role === "user" ? "YOU" : "J.A.R.V.I.S.",
-    item.content
+    message.role === "user" ? "YOU" : "JARVIS",
+    message.content
   );
 }
 </script>
