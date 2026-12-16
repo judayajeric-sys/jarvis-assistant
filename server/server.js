@@ -16,17 +16,37 @@ const ELEVENLABS_VOICE_ID =
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
-const SYSTEM_INSTRUCTION = `
-You are JARVIS, a helpful personal AI assistant.
+const SERVICES = [
+  "spotify",
+  "calendar",
+  "gmail",
+  "drive",
+  "microphone",
+  "camera",
+  "internet",
+  "notifications"
+];
 
-Address the user as sir.
-Answer only the latest question.
-Use previous conversation only when needed for context.
-Never answer previous questions again unless asked.
-Do not repeat the entire conversation.
-Speak naturally, clearly, and concisely.
-If you do not know something, say so honestly.
-`;
+function readPermissions(value) {
+  const result = {};
+
+  for (const service of SERVICES) {
+    result[service] =
+      value && value[service] === true;
+  }
+
+  return result;
+}
+
+function permissionInstructions(permissions) {
+  return SERVICES.map(service => {
+    const state = permissions[service]
+      ? "USER ENABLED"
+      : "USER DISABLED";
+
+    return service + ": " + state;
+  }).join("\n");
+}
 
 app.get("/", (req, res) => {
   res.send("JARVIS server is online.");
@@ -37,15 +57,26 @@ app.get("/api/health", (req, res) => {
     status: "online",
     geminiConfigured: Boolean(GEMINI_API_KEY),
     elevenLabsConfigured: Boolean(ELEVENLABS_API_KEY),
-    voiceConfigured: Boolean(ELEVENLABS_VOICE_ID)
+    voiceConfigured: Boolean(ELEVENLABS_VOICE_ID),
+    integrations: {
+      spotify: false,
+      calendar: false,
+      gmail: false,
+      drive: false,
+      androidDevice: false
+    }
   });
 });
+
+/* =================================
+   JARVIS AI CHAT
+================================= */
 
 app.post("/api/chat", async (req, res) => {
   try {
     if (!GEMINI_API_KEY) {
       return res.status(500).json({
-        error: "Gemini API key is not configured on the server."
+        error: "Gemini API key is not configured."
       });
     }
 
@@ -57,12 +88,12 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
+    const permissions = readPermissions(req.body.permissions);
+
     let history = Array.isArray(req.body.history)
       ? req.body.history
       : [];
 
-    // Remove the newest user message from history if
-    // the frontend already included it.
     const last = history[history.length - 1];
 
     if (
@@ -89,11 +120,38 @@ app.post("/api/chat", async (req, res) => {
         parts: [{ text: item.content }]
       }));
 
-    // Add the latest question exactly once.
     contents.push({
       role: "user",
       parts: [{ text: message }]
     });
+
+    const systemInstruction = `
+You are J.A.R.V.I.S., a capable personal AI assistant.
+
+Address the user as sir.
+Speak naturally, clearly, and concisely.
+Answer the latest question.
+Use conversation history only when useful.
+Be honest about your capabilities.
+
+USER PERMISSION PREFERENCES:
+${permissionInstructions(permissions)}
+
+IMPORTANT INTEGRATION RULES:
+1. Respect every disabled permission.
+2. An enabled preference does not mean an account or device is connected.
+3. Spotify, Calendar, Gmail, Drive and Android integrations
+   are currently not connected to this server.
+4. Never claim that you opened an app, read an email,
+   changed a calendar event, or controlled the phone
+   unless an actual connected tool performed that action.
+5. If the user requests an unavailable integration,
+   explain that its connection still needs to be configured.
+6. Never request passwords, private access tokens,
+   or secret API keys in chat.
+7. Ask for confirmation before consequential actions
+   such as sending messages or changing important data.
+`;
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
@@ -104,7 +162,7 @@ app.post("/api/chat", async (req, res) => {
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
+            parts: [{ text: systemInstruction }]
           },
           contents,
           generationConfig: {
@@ -118,10 +176,10 @@ app.post("/api/chat", async (req, res) => {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Gemini API error:", response.status, data);
+      console.error("Gemini error:", data);
+
       return res.status(502).json({
-        error: "Gemini could not generate a response.",
-        details: data.error?.message || "Unknown Gemini error."
+        error: "Gemini could not generate a response."
       });
     }
 
@@ -136,7 +194,10 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    res.json({ reply });
+    res.json({
+      reply,
+      permissions
+    });
 
   } catch (error) {
     console.error("Chat server error:", error.message);
@@ -146,6 +207,10 @@ app.post("/api/chat", async (req, res) => {
     });
   }
 });
+
+/* =================================
+   ELEVENLABS VOICE
+================================= */
 
 app.post("/api/tts", async (req, res) => {
   try {
@@ -180,17 +245,14 @@ app.post("/api/tts", async (req, res) => {
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
-
       console.error(
-        "ElevenLabs API error:",
+        "ElevenLabs error:",
         response.status,
-        errorText
+        await response.text()
       );
 
       return res.status(502).json({
-        error: "ElevenLabs could not generate speech.",
-        details: errorText.slice(0, 500)
+        error: "ElevenLabs could not generate speech."
       });
     }
 
@@ -212,5 +274,5 @@ app.post("/api/tts", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`JARVIS server running on port ${PORT}`);
+  console.log("JARVIS server running on port " + PORT);
 });
